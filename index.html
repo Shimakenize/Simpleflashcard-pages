@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/Simpleflashcard-pages/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Simple Flashcard">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Simple Flashcard</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- Google Sign-In: YOUR_WEB_CLIENT_ID を実際のウェブクライアントIDに置き換える -->
+  <meta name="google-signin-client_id" content="990868746950-cdhkulrrs2vf22fud8utsu16iq40rks7.apps.googleusercontent.com">
+</head>
+<body>
+  <script>
+    // LINE等のアプリ内ブラウザではGoogleログインが使えず画面が白くなるため、外部ブラウザへ誘導する。
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isLine = /Line\//i.test(ua);
+      var isInApp = isLine || /Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|Twitter|TikTok|BytedanceWebview|Snapchat|KAKAOTALK/i.test(ua);
+      if (!isInApp) return;
+      if (isLine && location.search.indexOf('openExternalBrowser=1') < 0) {
+        var u = new URL(location.href);
+        u.searchParams.set('openExternalBrowser', '1');
+        location.replace(u.toString());
+        return;
+      }
+      window.__inAppBrowser = true;
+      function show() {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;color:#222;padding:32px 24px;font:16px/1.7 -apple-system,sans-serif;text-align:center';
+        d.innerHTML = '<h2 style="margin:24px 0 12px">Safariで開いてください</h2>' +
+          '<p>このアプリ内の画面ではGoogleログインができません。<br>右下(または右上)のメニューから「Safariで開く」を選ぶか、下のボタンでURLをコピーしてSafariに貼り付けてください。</p>' +
+          '<button id="cpb" style="font-size:18px;padding:14px 28px;border-radius:10px;border:0;background:#3a7dff;color:#fff;margin-top:16px">URLをコピー</button>';
+        document.body.appendChild(d);
+        document.getElementById('cpb').onclick = function () {
+          var url = location.href.replace(/[?&]openExternalBrowser=1/, '');
+          var done = function () { document.getElementById('cpb').textContent = 'コピーしました。Safariに貼り付けてください'; };
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('URLをコピーしてください', url); });
+          else prompt('URLをコピーしてください', url);
+        };
+      }
+      if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
